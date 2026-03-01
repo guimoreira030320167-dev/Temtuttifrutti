@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você 💝</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe4e1 50%, #fff0f5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(255, 182, 193, 0.4);
+            border: 3px solid #ffb6c1;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,182,193,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3em;
+            color: #d63384;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(214, 51, 132, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .lista-coisas {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .item {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffeef0 100%);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #ffc0cb;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3);
+        }
+        
+        .item h3 {
+            color: #c71585;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #ffb6c1;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .pergunta-box {
+            background: linear-gradient(135deg, #ffe4e1 0%, #fff0f5 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 2px dashed #ff69b4;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .pergunta-box h3 {
+            color: #d63384;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        .botoes {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-normal {
+            background: #f0f0f0;
+            color: #666;
+        }
+        
+        .btn-normal:hover {
+            background: #e0e0e0;
+            transform: scale(1.05);
+        }
+        
+        .btn-amor {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.4);
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .btn-amor:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(255, 20, 147, 0.6);
+        }
+        
+        /* Modal do Gato */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: slideUp 0.5s ease;
+            border: 5px solid #ffb6c1;
+            box-shadow: 0 20px 60px rgba(255, 20, 147, 0.3);
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-content img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 4px solid #ffc0cb;
+        }
+        
+        .modal-content h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5em;
+            color: #d63384;
+            margin-bottom: 15px;
+        }
+        
+        .modal-content p {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .fechar {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2em;
+            color: #ff69b4;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .fechar:hover {
+            transform: scale(1.2) rotate(90deg);
+        }
+        
+        .coracoes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+        
+        .coracao {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            animation: cair 4s linear forwards;
+            opacity: 0;
+        }
+        
+        @keyframes cair {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .decoracao {
+            position: absolute;
+            font-size: 2em;
+            opacity: 0.3;
+            animation: flutuar 3s ease-in-out infinite;
+        }
+        
+        @keyframes flutuar {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        .decoracao:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .decoracao:nth-child(2) { top: 20%; right: 5%; animation-delay: 0.5s; }
+        .decoracao:nth-child(3) { bottom: 20%; left: 5%; animation-delay: 1s; }
+        .decoracao:nth-child(4) { bottom: 10%; right: 5%; animation-delay: 1.5s; }
+    </style>
+</head>
+<body>
+    <!-- Decorações flutuantes -->
+    <div class="decoracao">🌸</div>
+    <div class="decoracao">💕</div>
+    <div class="decoracao">✨</div>
+    <div class="decoracao">🌹</div>
+    
+    <div class="container">
+        <h1>Coisas que Gosto 💝</h1>
+        
+        <div class="lista-coisas">
+            <div class="item">
+                <h3>1. 🚶‍♂️ Caminhar</h3>
+                <img src="https://images.unsplash.com/photo-1496564203457-11bb12075d90?w=600&h=400&fit=crop" alt="Caminhada">
+            </div>
+            
+            <div class="item">
+                <h3>2. 🍕 Comer</h3>
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=400&fit=crop" alt="Comida">
+            </div>
+        </div>
+        
+        <div class="pergunta-box">
+            <h3>Eu não sei, você sabe?</h3>
+            <div class="botoes">
+                <button class="btn-normal" onclick="respostaErrada(this)">😴 Dormir?</button>
+                <button class="btn-normal" onclick="respostaErrada(this)">📺 Assistir?</button>
+                <button class="btn-amor" onclick="revelarAmor()">❤️ De você?</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal do Gato -->
+    <div id="modal" class="modal" onclick="fecharModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="fechar" onclick="fecharModal()">&times;</span>
+            <img src="https://i.pinimg.com/736x/12/4c/4b/124c4b5f8d9f2c9e8d7f3a1b5c6d9e8f.jpg">
+            <p id="textoDeclaracao">
+                <!-- Aqui você coloca seu texto! -->
+                [eu te amo sabia?,você é a pessoa mais importante pra mim,te amo:3 💕]
+            </p>
+        </div>
+    </div>
+    
+    <!-- Container dos corações -->
+    <div class="coracoes" id="coracoes"></div>
+
+    <script>
+        function respostaErrada(btn) {
+            btn.style.transform = 'translateX(-10px)';
+            setTimeout(() => {
+                btn.style.transform = 'translateX(10px)';
+                setTimeout(() => {
+                    btn.style.transform = 'translateX(0)';
+                }, 100);
+            }, 100);
+            
+            // Efeito de "tremor" indicando erro
+            btn.style.background = '#ffcccc';
+            setTimeout(() => {
+                btn.style.background = '#f0f0f0';
+            }, 300);
+        }
+        
+        function revelarAmor() {
+            const modal = document.getElementById('modal');
+            modal.style.display = 'flex';
+            
+            // Criar chuva de corações
+            criarCoracoes();
+            
+            // Tocar som (opcional - descomente se quiser adicionar um som)
+            // const audio = new Audio('som-romantico.mp3');
+            // audio.play();
+        }
+        
+        function fecharModal(e) {
+            if (!e || e.target.id === 'modal' || e.target.className === 'fechar') {
+                document.getElementById('modal').style.display = 'none';
+            }
+        }
+        
+        function criarCoracoes() {
+            const container = document.getElementById('coracoes');
+            const simbolos = ['❤️', '💖', '💕', '💗', '💝', '🌹', '✨'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const coracao = document.createElement('div');
+                    coracao.className = 'coracao';
+                    coracao.innerHTML = simbolos[Math.floor(Math.random() * simbolos.length)];
+                    coracao.style.left = Math.random() * 100 + '%';
+                    coracao.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    coracao.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    container.appendChild(coracao);
+                    
+                    setTimeout(() => {
+                        coracao.remove();
+                    }, 4000);
+                }, i * 100);
+            }
+        }
+        
+        // Fechar com ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                fecharModal();
+            }
+        });
+    </script>
+</body>
+</html>
